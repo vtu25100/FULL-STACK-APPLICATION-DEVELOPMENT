@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Form</h2>
+
+<form id="studentForm">
+    <input type="text" id="name" placeholder="Name"><br>
+    <input type="number" id="age" placeholder="Age"><br>
+
+    <select id="course">
+        <option value="">Select Course</option>
+        <option>BCA</option>
+        <option>BSc</option>
+        <option>BCom</option>
+    </select><br>
+
+    <input type="email" id="email" placeholder="Email"><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<h3>Student List</h3>
+<ul id="studentList"></ul>
+
+<script>
+document.getElementById("studentForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const student = {
+        name: document.getElementById("name").value,
+        age: document.getElementById("age").value,
+        course: document.getElementById("course").value,
+        email: document.getElementById("email").value
+    };
+
+    const res = await fetch("/add-student", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(student)
+    });
+
+    const data = await res.json();
+    alert(data.message);
+
+    loadStudents();
+});
+
+// Load students
+async function loadStudents() {
+    const res = await fetch("/students");
+    const students = await res.json();
+
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    students.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = `${s.name} - ${s.course}`;
+        list.appendChild(li);
+    });
+}
+
+// Load on start
+loadStudents();
+</script>
+
+</body>
+</html>
