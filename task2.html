@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; background: #f3f3f3;}
+    .todo-container { background: #fff; padding: 2em; box-shadow: 0 2px 8px #ccc; border-radius: 8px; max-width: 500px; margin: auto;}
+    h2 { text-align: center; margin-bottom: 1em; }
+
+    .input-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1em; }
+
+    .input-group input, .input-group select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    button { padding: 10px 14px; background: #28a745; color: #fff; border: none; border-radius: 4px; cursor: pointer;}
+    ul { list-style-type: none; padding: 0;}
+    li { padding: 10px; margin-bottom: 10px; background: #eee; border-radius: 4px; transition: background 0.2s;}
+    li.checked { background: #888; color: #fff; text-decoration: line-through;}
+    
+    .task-content { display: flex; justify-content: space-between; align-items: center; }
+    .task-details { display: flex; flex-direction: column; gap: 4px; }
+
+    .actions { display: flex; gap: 5px; margin-top: 5px;}
+    .completeBtn, .editBtn, .delBtn {
+      padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer; font-size: 16px;
+    }
+    .completeBtn { background: #20c997; color: #fff;}
+    .editBtn { background: #ffd700; color: #444;}
+    .delBtn { background: #dc3545; color: #fff;}
+  </style>
+</head>
+<body>
+<div class="todo-container">
+  <h2>To-Do List</h2>
+  <div class="input-group">
+    <input type="text" id="taskInput" placeholder="Task description...">
+    <input type="time" id="taskTime">
+    <select id="taskType">
+      <option value="">Select task type</option>
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="Study">Study</option>
+      <option value="Other">Other</option>
+    </select>
+    <button onclick="addTask()">Add Task</button>
+  </div>
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+function createTaskElement(text, time, type) {
+  const li = document.createElement('li');
+
+  const content = document.createElement('div');
+  content.className = "task-content";
+
+  const details = document.createElement('div');
+  details.className = "task-details";
+
+  const taskText = document.createElement('span');
+  taskText.textContent = text;
+  taskText.ondblclick = function() { editTask(li, taskText); };
+
+  const taskType = document.createElement('small');
+  taskType.textContent = "Type: " + (type || "Not specified");
+
+  const taskTime = document.createElement('small');
+  taskTime.textContent = "Time: " + (time || "Not set");
+
+  details.appendChild(taskText);
+  details.appendChild(taskType);
+  details.appendChild(taskTime);
+
+  const actions = document.createElement('div');
+  actions.className = "actions";
+
+  const completeBtn = document.createElement('button');
+  completeBtn.textContent = "✓";
+  completeBtn.className = "completeBtn";
+  completeBtn.onclick = function() { li.classList.toggle('checked'); };
+
+  const editBtn = document.createElement('button');
+  editBtn.textContent = "✎";
+  editBtn.className = "editBtn";
+  editBtn.onclick = function() { editTask(li, taskText); };
+
+  const delBtn = document.createElement('button');
+  delBtn.textContent = "✕";
+  delBtn.className = "delBtn";
+  delBtn.onclick = function() { li.remove(); };
+
+  actions.appendChild(completeBtn);
+  actions.appendChild(editBtn);
+  actions.appendChild(delBtn);
+
+  content.appendChild(details);
+  content.appendChild(actions);
+  li.appendChild(content);
+  return li;
+}
+
+function addTask() {
+  const taskInput = document.getElementById('taskInput');
+  const taskTime = document.getElementById('taskTime');
+  const taskType = document.getElementById('taskType');
+
+  const taskText = taskInput.value.trim();
+  const timeValue = taskTime.value;
+  const typeValue = taskType.value;
+
+  if (taskText === '') return;
+
+  const li = createTaskElement(taskText, timeValue, typeValue);
+  document.getElementById('taskList').appendChild(li);
+
+  // Clear inputs
+  taskInput.value = "";
+  taskTime.value = "";
+  taskType.value = "";
+}
+
+function editTask(li, span) {
+  const input = document.createElement('input');
+  input.type = "text";
+  input.value = span.textContent;
+  input.onblur = function() {
+    if (input.value.trim() !== "") span.textContent = input.value.trim();
+    li.querySelector('.task-details').replaceChild(span, input);
+  };
+  input.onkeydown = function(e) {
+    if (e.key === "Enter") input.blur();
+  };
+  li.querySelector('.task-details').replaceChild(input, span);
+  input.focus();
+}
+
+document.getElementById('taskInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') addTask();
+});
+</script>
+</body>
+</html>

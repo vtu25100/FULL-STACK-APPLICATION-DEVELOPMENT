@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>R.Eswara Parvathi Veerabhadra — Portfolio</title>
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --accent1:#667eea;
+      --accent2:#764ba2;
+      --muted:#6b7280;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .gradient-text { background: linear-gradient(90deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; background-clip:text; color: transparent; }
+    .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(6px); }
+    .hover-lift:hover{ transform: translateY(-6px); transition: all .25s ease; }
+    .fade-up { transform: translateY(12px); opacity: 0; transition: all .6s ease; }
+    .fade-up.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- NAV -->
+  <header class="fixed w-full z-40">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 glass rounded-b-lg shadow-sm px-3">
+        <a href="#home" class="text-lg font-semibold">
+          <span class="gradient-text">R.Eswara Parvathi Veerabhadra</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#about" class="text-sm hover:text-indigo-600">About</a>
+          <a href="#projects" class="text-sm hover:text-indigo-600">Projects</a>
+          <a href="#skills" class="text-sm hover:text-indigo-600">Skills</a>
+          <a href="#contact" class="text-sm hover:text-indigo-600">Contact</a>
+        </div>
+
+        <!-- mobile menu button -->
+        <div class="md:hidden">
+          <button id="mobileBtn" aria-label="Open menu" class="p-2 rounded-md hover:bg-gray-100">
+            <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+                 stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- mobile nav -->
+      <div id="mobileNav" class="hidden md:hidden mt-2 bg-white rounded-b-lg shadow-sm overflow-hidden">
+        <div class="flex flex-col px-4 py-3 gap-2">
+          <a href="#about" class="block py-2">About</a>
+          <a href="#projects" class="block py-2">Projects</a>
+          <a href="#skills" class="block py-2">Skills</a>
+          <a href="#contact" class="block py-2">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- HERO -->
+    <section id="home" class="min-h-[70vh] flex items-center">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+              Hi, I'm <span class="gradient-text">R.E. Parvathi Veerabhadra</span>
+            </h1>
+            <p class="mt-4 text-lg text-gray-700 max-w-xl">
+              Full-Stack Developer & Data Science enthusiast — B.Tech (CSE). I build data-driven web apps and dashboards,
+              and I love turning ideas into polished products.
+            </p>
+
+            <div class="mt-6 flex gap-3">
+              <a href="#projects" class="inline-flex items-center px-5 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-full shadow hover-lift">
+                View Projects
+              </a>
+              <a href="#contact" class="inline-flex items-center px-4 py-3 border border-gray-200 rounded-full hover-lift">
+                Get in touch
+              </a>
+            </div>
+
+            <div class="mt-6 text-sm text-gray-500">
+              Available for internships, freelance projects, and collaborations.
+            </div>
+          </div>
+
+          <div class="relative hidden md:block">
+            <div class="p-6 rounded-2xl bg-white shadow-xl hover-lift">
+              <h3 class="font-semibold">Quick facts</h3>
+              <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                <li>📚 B.Tech — Computer Science & Engineering (Data Science focus)</li>
+                <li>💻 Stack: JavaScript, Python, React, Django/Flask</li>
+                <li>🔧 Tools: Git, Docker, PostgreSQL, AWS</li>
+                
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold">About Me</h2>
+          <p class="mt-2 text-gray-600 max-w-2xl mx-auto">A brief overview of who I am and what I build.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+          <div class="md:col-span-2">
+            <p class="text-gray-700 mb-4">
+              I'm a B.Tech Computer Science student specializing in Data Science and Full-Stack development.
+              I enjoy building end-to-end applications — from designing responsive front-ends to building APIs
+              and data pipelines.
+            </p>
+            <p class="text-gray-700 mb-4">
+              My projects include a doctor service pricing web app and an event planner interface.
+              I combine web technologies (React, Django/Flask) with data tools (Pandas, scikit-learn) to deliver functional products.
+            </p>
+            <p class="text-gray-700">
+              Outside development, I’m dedicated to fitness and maintain a 1-hour gym routine.
+              That discipline carries into how I approach projects: consistent, measurable improvements.
+            </p>
+          </div>
+
+          <div class="p-4 bg-white rounded-xl shadow">
+            <h4 class="font-semibold mb-2">Contact</h4>
+            <p class="text-sm text-gray-600">Email</p>
+            <a class="text-indigo-600 block" href="mailto:veerabhadrarudra68@gmail.com">veerabhadrarudra68@gmail.com</a>
+            <p class="mt-4 text-sm text-gray-600">Location</p>
+            <div class="text-gray-700">India</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold">Selected Projects</h2>
+          <p class="mt-2 text-gray-600 max-w-2xl mx-auto">
+            Highlighting my core development work.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Project 1 -->
+          <article class="p-6 bg-gray-50 rounded-xl shadow hover-lift fade-up" tabindex="0">
+            <h3 class="text-xl font-semibold">Doctor Service Pricing — Full-Stack App</h3>
+            <p class="mt-2 text-gray-600">
+              A full-stack web application to manage doctor services and pricing with
+              a search-enabled dashboard, REST APIs, and analytics views.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full">React</span>
+              <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full">Django REST</span>
+              <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full">Postgres</span>
+            </div>
+            <div class="mt-4">
+              <a href="#" class="text-indigo-600">View repo / demo →</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="p-6 bg-gray-50 rounded-xl shadow hover-lift fade-up" tabindex="0">
+            <h3 class="text-xl font-semibold">Event Planner Website (UI + Flow)</h3>
+            <p class="mt-2 text-gray-600">
+              A one-page event planner site with booking flows, responsive UI, and
+              a content-managed portfolio of events.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full">HTML</span>
+              <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full">Tailwind</span>
+              <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full">JavaScript</span>
+            </div>
+            <div class="mt-4">
+              <a href="#" class="text-indigo-600">View case study →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold">Skills & Tools</h2>
+        <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Technical skills I use in my projects.</p>
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <div class="p-4 bg-white rounded-lg shadow-sm hover-lift">JavaScript</div>
+          <div class="p-4 bg-white rounded-lg shadow-sm hover-lift">React</div>
+          <div class="p-4 bg-white rounded-lg shadow-sm hover-lift">Python</div>
+          <div class="p-4 bg-white rounded-lg shadow-sm hover-lift">Django / Flask</div>
+          <div class="p-4 bg-white rounded-lg shadow-sm hover-lift">SQL / Postgres</div>
+          <div class="p-4 bg-white rounded-lg shadow-sm hover-lift">Tailwind</div>
+          <div class="p-4 bg-white rounded-lg shadow-sm hover-lift">REST APIs</div>
+          <div class="p-4 bg-white rounded-lg shadow-sm hover-lift">Git & GitHub</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-16 bg-gradient-to-b from-white to-gray-50">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="flex flex-col justify-center">
+            <h2 class="text-2xl font-bold">Let’s build something together</h2>
+            <p class="mt-2 text-gray-600">Email me for project work, internships, or collaborations.</p>
+            <div class="mt-6">
+              <p class="text-sm text-gray-500">Email</p>
+              <a class="text-indigo-600" href="mailto:veerabhadrarudra68@gmail.com">veerabhadrarudra68@gmail.com</a>
+            </div>
+          </div>
+
+          <form id="contactForm" class="bg-white p-6 rounded-xl shadow" novalidate>
+            <div>
+              <label class="text-sm font-medium text-gray-700">Name</label>
+              <input type="text" id="name" required class="mt-1 w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-200" placeholder="Your name">
+            </div>
+            <div class="mt-4">
+              <label class="text-sm font-medium text-gray-700">Email</label>
+              <input type="email" id="email" required class="mt-1 w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-200" placeholder="you@example.com">
+            </div>
+            <div class="mt-4">
+              <label class="text-sm font-medium text-gray-700">Message</label>
+              <textarea id="message" rows="4" required class="mt-1 w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-200" placeholder="Tell me about your project"></textarea>
+            </div>
+            <div class="mt-4">
+              <button type="submit" class="w-full inline-flex justify-center items-center gap-2 px-4 py-3 bg-indigo-600 text-white rounded-md">Send message</button>
+            </div>
+            <div id="formStatus" class="mt-3 text-sm text-green-600 hidden">Thanks — message queued (demo).</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 bg-gray-800 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>© <strong>R.E. Parvathi Veerabhadra</strong> • <span class="text-sm text-gray-300">B.Tech, CSE(Data Science)</span></div>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="backTop" aria-label="Back to top" class="fixed bottom-6 right-6 p-3 rounded-full bg-indigo-600 text-white shadow-lg hidden">
+      ↑
+    </button>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+      document.getElementById('menuIcon').classList.toggle('rotate-90');
+    });
+
+    // Fade-up on scroll
+    const fadeEls = document.querySelectorAll('.fade-up');
+    function onScrollFade() {
+      fadeEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) el.classList.add('show');
+      });
+    }
+    window.addEventListener('scroll', onScrollFade);
+    window.addEventListener('load', onScrollFade);
+
+    // Back to top
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) backTop.classList.remove('hidden'); else backTop.classList.add('hidden');
+    });
+    backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Contact form demo
+    const form = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) {
+        alert('Please fill all fields.');
+        return;
+      }
+      formStatus.classList.remove('hidden');
+      form.reset();
+      setTimeout(() => formStatus.classList.add('hidden'), 5000);
+    });
+  </script>
+</body>
+</html>
